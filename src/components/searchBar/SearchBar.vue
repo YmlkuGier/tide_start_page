@@ -108,7 +108,7 @@ onBeforeUnmount(() => {
           @blur="onSearchBarBlur()"
           autocomplete="off"
       >
-      <div id="search" @click="search">
+      <div id="search" @click="search" @mousedown.prevent>
         <img src="@/assets/svg/searchBar/arrow_right.svg" alt="">
       </div>
     </div>

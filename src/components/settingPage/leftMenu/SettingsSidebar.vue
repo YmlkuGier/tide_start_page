@@ -3,10 +3,12 @@ import homeIcon from "@/assets/svg/setting/menu/home.svg";
 import MenuItem from "@/components/settingPage/leftMenu/MenuItem.vue";
 import aboutIcon from "@/assets/svg/setting/menu/about.svg";
 import tabIcon from "@/assets/svg/setting/menu/tab.svg";
+import searchIcon from "@/assets/svg/setting/menu/search_bar.svg"
 
 // 侧边栏显示的内容
 const menuList = [
   {title: "关于 Tide", icon: aboutIcon, pathName: "about"},
+  {title: "搜索栏", icon: searchIcon, pathName: "search-bar"},
   {title: "书签栏", icon: tabIcon, pathName: "tab-bar"}
 ]
 </script>

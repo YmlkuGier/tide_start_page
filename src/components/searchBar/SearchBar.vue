@@ -8,6 +8,7 @@ import {onSearchBarTabDown, onSearchBarTabUp, onSearchBarFocus, onSearchBarBlur}
 import baiduIcon from '@/assets/svg/searchBar/engine/baidu.svg?url'
 import bingIcon from '@/assets/svg/searchBar/engine/bing.svg?url'
 import googleIcon from '@/assets/svg/searchBar/engine/google.svg?url'
+import {ConfigRepository} from "@/database/config.ts";
 
 const searchBarWrapRef = ref<HTMLElement | null>(null)
 const suggestListRef = ref<InstanceType<typeof SearchSuggestionContainer> | null>(null)
@@ -39,6 +40,14 @@ const searchItem = ref([
     icon: googleIcon
   }
 ])
+
+// 获取并设定默认搜索引擎
+onMounted(async () => {
+  const savedSearchEngine = await ConfigRepository.getConfig('defaultSearchEngine')
+  if (typeof savedSearchEngine === 'string' && searchItem.value.some(item => item.id === savedSearchEngine)) {
+    searchOptionID.value = savedSearchEngine
+  }
+})
 
 const openSearchOptions = () => {
   // 设置搜索引擎选项卡显示状态

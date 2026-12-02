@@ -3,6 +3,7 @@ import Homepage from "@/view/HomePage.vue";
 import SettingsPage from "@/view/SettingsPage.vue";
 import AboutSettingsPage from "@/view/setting/AboutSettingsPage.vue";
 import TabBarSettingsPage from "@/view/setting/TabBarSettingsPage.vue";
+import SearchBarSettingsPage from "@/view/setting/SearchBarSettingsPage.vue";
 
 const routes = [
     {
@@ -25,6 +26,11 @@ const routes = [
                 path: 'tab-bar',
                 name: 'tab-bar',
                 component: TabBarSettingsPage
+            },
+            {
+                path: 'search-bar',
+                name: 'search-bar',
+                component: SearchBarSettingsPage
             }
         ]
     }

@@ -4,7 +4,7 @@ import SelectFrom from "@/components/settingPage/form/selectFrom.vue";
 import {onMounted, ref} from "vue";
 import {ConfigRepository} from "@/database/config.ts";
 
-const options = ref(['google', 'bing'])
+const options = ref(['google', 'bing', "baidu"])
 const defaultSearchEngine = ref('bing')
 
 // 设置默认搜索引擎
@@ -31,7 +31,7 @@ async function onSearchEngineChange(value: string) {
     />
     <div class="search-bar-form-wrap">
       <select-from
-          title="标题" :options="options"
+          title="默认搜索引擎" :options="options"
           :defaultValue="defaultSearchEngine"
           @change="onSearchEngineChange"
       />

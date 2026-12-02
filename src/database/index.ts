@@ -5,7 +5,8 @@ const db = new Dexie("TideStartPage");
 
 db.version(1).stores({
     searchHistory: "++id",
-    tabBar: "++id"
+    tabBar: "++id",
+    config: ""
 });
 
 export { db };

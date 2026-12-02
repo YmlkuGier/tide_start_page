@@ -3,13 +3,22 @@ const props = defineProps<{
   title: string
   options: string[]
 }>()
+
+const emit = defineEmits<{
+  change: [value: string]
+}>()
+
+const handleChange = (event: Event) => {
+  const select = event.target as HTMLSelectElement
+  emit('change', select.value)
+}
 </script>
 
 <template>
   <div class="select-form-wrap">
     <span class="select-form-title">{{ title }}</span>
     <span class="select-control">
-      <select class="select-input">
+      <select class="select-input" @change="handleChange">
         <option v-if="!props.options" value="" disabled>请选择</option>
         <option v-for="option in props.options" :key="option" :value="option">
           {{ option }}
